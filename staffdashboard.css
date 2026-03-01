@@ -1,0 +1,418 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #000;
+    padding: 5px;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header - Matches image */
+.main-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 5px;
+    padding: 10px 20px;
+    border-bottom: none;
+    flex-shrink: 0;
+}
+
+.main-header h1 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+    margin: 0;
+    background: linear-gradient(135deg, #6B8E23, #556B2F);
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(107, 142, 35, 0.3);
+}
+
+/* User Info and Logout Button */
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.user-details {
+    display: flex;
+    align-items: center;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px solid #d94545;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #ee5a5a, #dd4949);
+    box-shadow: 0 4px 8px rgba(255, 107, 107, 0.5);
+    transform: translateY(-2px);
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+}
+
+.logout-btn i {
+    font-size: 14px;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    overflow: visible;
+    min-height: 0;
+}
+
+/* Navigation Section - Left sidebar */
+.navigation-section {
+    width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+}
+
+.nav-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    display: none;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: transparent;
+    padding: 8px 0;
+    border-radius: 0;
+    flex: 0 0 auto;
+    align-items: stretch;
+}
+
+.nav-link {
+    display: block;
+    width: 100%;
+    padding: 24px 14px;
+    background: #e0e0e0;
+    color: #333;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    text-align: left;
+}
+
+.nav-link:hover {
+    background: #d0d0d0;
+}
+
+.nav-link.active {
+    background: #6B8E23;
+    color: white;
+    border-color: #6B8E23;
+}
+
+.navigation-section {
+    height: auto; /* Remove any height restriction */
+    align-self: stretch; /* Stretch to match sibling */
+}
+
+/* Form Section Container */
+.enrollment-form {
+    position: relative; /* allow absolutely positioned buttons aligned to this form */
+    flex: 1;
+    overflow: visible; /* no internal scrolling */
+    padding-right: 5px;
+    padding-bottom: 80px; /* make room for the buttons inside the form */
+    display: flex;
+    flex-direction: column;
+}
+
+.enrollment-form::before {
+    content: "BABIES ENROLLMENT";
+    display: inline-block;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    margin: 6px auto;
+    padding: 4px 8px;
+    flex-shrink: 0;
+    border: 2px;
+    border-radius: 5px;
+    background: #f0f0f0;
+    white-space: nowrap;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 4px;
+    padding: 4px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 3px;
+    padding-bottom: 1px;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 8px;
+}
+
+/* Baby section - Id. No. spans full width, rest in 3 columns */
+.form-section:first-of-type .form-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.form-section:first-of-type .form-field:first-child {
+    grid-column: 1 / -1;
+}
+
+/* Special case for Mother, Father, Next of Kin sections - 4 columns (1 row each) */
+.form-section:nth-of-type(2) .form-grid,
+.form-section:nth-of-type(3) .form-grid,
+.form-section:nth-of-type(4) .form-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Address section - 3 columns (2 rows of 3 items) */
+.form-section:nth-of-type(5) .form-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.form-field label {
+    font-weight: bold;
+    color: #000;
+    font-size: 10px;
+    min-width: fit-content;
+}
+
+.form-field.full-width label {
+    margin-bottom: 1px;
+}
+
+.form-field input {
+    padding: 2px 4px;
+    border: 1px solid #999;
+    background: #fff;
+    font-size: 10px;
+    color: #000;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    flex: 1;
+    border-radius: 4px;
+}
+
+.form-field .readonly-value {
+    padding: 2px 6px;
+    min-height: 26px;
+    display: inline-block;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #000;
+    font-size: 10px;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.form-field.full-width input {
+    width: 100%;
+    min-height: 40px;
+    padding: 4px 4px;
+    resize: none;
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: #6B8E23;
+    box-shadow: 0 0 5px rgba(107, 142, 35, 0.3);
+}
+
+.form-field input::placeholder {
+    color: #666;
+    font-style: italic;
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 12px;
+    position: absolute; /* align to the right edge of the form */
+    right: 8px;
+    bottom: 8px; /* sit inside the bottom-right of the form */
+    z-index: 999;
+    background: transparent;
+}
+
+.form-buttons {
+    background: rgba(255,255,255,0.9);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.btn-clear, .btn-enroll {
+    padding: 4px 15px;
+    font-size: 11px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-clear {
+    background: #ccc;
+    color: #000;
+    border: 2px solid #999;
+}
+
+.btn-clear:hover {
+    background: #bbb;
+}
+
+.btn-enroll {
+    background: #6B8E23;
+    color: white;
+    border: 2px solid #6B8E23;
+}
+
+.btn-enroll:hover {
+    background: #556B2F;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .navigation-section {
+        width: 100%;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .nav-link {
+        text-align: center;
+        flex: 1;
+        min-width: 150px;
+    }
+    
+    .btn-clear, .btn-enroll {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn-clear, .btn-enroll {
+        width: 100%;
+    }
+}
